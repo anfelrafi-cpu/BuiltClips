@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>BuiltClips — Turn Long Videos Into Viral Shorts</title>
+<meta name="description" content="BuiltClips helps creators turn long videos into engaging short-form content. Create more content, save time and grow your audience.">
+<style>
+:root {
+  --bg:#090b12;
+  --panel:#111521;
+  --panel2:#171d2b;
+  --text:#f5f7ff;
+  --muted:#9aa4b8;
+  --purple:#8b5cf6;
+  --blue:#4f8cff;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1120px,92%);margin:auto}
+nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--border);
+}
+.logo{font-size:24px;font-weight:850;letter-spacing:-1px}
+.logo span{color:#9c78ff}
+.navlinks{display:flex;gap:28px;color:var(--muted);font-size:14px}
+.navlinks a:hover{color:white}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 21px;border-radius:10px;border:0;
+  background:linear-gradient(110deg,var(--purple),var(--blue));
+  color:white;font-weight:750;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn-outline{background:transparent;border:1px solid var(--border)}
+.hero{
+  padding:105px 0 85px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(117,77,220,.22),transparent 58%);
+}
+.eyebrow{
+  display:inline-block;padding:8px 13px;border:1px solid #6546a8;
+  border-radius:30px;color:#c4aaff;font-size:12px;
+  background:rgba(139,92,246,.10);margin-bottom:24px;
+}
+h1{
+  font-size:clamp(42px,7vw,76px);line-height:1.04;
+  letter-spacing:-4px;max-width:850px;margin:0 auto 22px;
+}
+.gradient{
+  background:linear-gradient(100deg,#b99aff,#69a9ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:650px;margin:0 auto 30px;color:var(--muted);font-size:18px;line-height:1.7}
+.hero-actions{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+.note{color:#758098;font-size:12px;margin-top:17px}
+.preview{
+  max-width:850px;margin:65px auto 0;padding:13px;
+  border:1px solid rgba(164,133,255,.3);border-radius:20px;
+  background:linear-gradient(145deg,#1b2030,#0d101a);
+  box-shadow:0 30px 100px rgba(75,50,160,.16);
+}
+.preview-inner{
+  background:#090d16;border-radius:13px;padding:25px;
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;
+}
+.mock-video{
+  min-height:230px;border-radius:12px;
+  background:linear-gradient(145deg,#30234e,#172c50,#111521);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;color:#d9caff;
+}
+.play{font-size:38px}
+.mock-side{display:flex;flex-direction:column;gap:13px;justify-content:center}
+.mock-line{height:11px;background:#222b3d;border-radius:20px}
+.mock-line.short{width:55%}
+.mock-card{padding:13px;border:1px solid var(--border);border-radius:10px;background:#111827}
+.mock-card strong{font-size:13px}
+.mock-card p{font-size:11px;color:var(--muted);margin:6px 0 0}
+section{padding:85px 0}
+.section-head{text-align:center;margin-bottom:42px}
+.section-head h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 12px}
+.section-head p{color:var(--muted);max-width:620px;margin:auto;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature,.price-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:25px;border-radius:16px;
+}
+.feature .ico{font-size:26px;margin-bottom:18px}
+.feature h3{margin:0 0 10px;font-size:18px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.upload-section{background:#0e121d;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.upload-box{
+  max-width:720px;margin:auto;padding:35px;
+  border:1px dashed #66539b;border-radius:18px;
+  background:rgba(139,92,246,.055);text-align:center;
+}
+.upload-icon{font-size:42px}
+.upload-box h3{font-size:23px;margin:12px 0}
+.upload-box p{color:var(--muted);font-size:14px;line-height:1.6}
+.file-input{display:none}
+.file-label{
+  display:inline-block;margin-top:13px;padding:13px 22px;
+  border-radius:10px;background:#29203f;border:1px solid #7255ad;
+  color:white;font-weight:700;cursor:pointer;
+}
+#fileName{margin-top:17px;color:#c6b5ff;font-size:13px;overflow-wrap:anywhere}
+.demo-notice{
+  margin-top:22px;padding:13px;border-radius:9px;
+  background:#211b31;color:#d5c6ff;font-size:12px;line-height:1.6;
+}
+.pricing{grid-template-columns:repeat(3,1fr)}
+.price-card h3{margin:0 0 12px}
+.price{font-size:34px;font-weight:850;letter-spacing:-1px}
+.price small{font-size:13px;color:var(--muted);font-weight:400}
+.price-card p{color:var(--muted);font-size:13px;line-height:1.6}
+.price-card ul{list-style:none;padding:0;margin:22px 0}
+.price-card li{padding:8px 0;color:#cbd2e1;font-size:13px}
+.price-card li:before{content:"✓";color:#9c7aff;margin-right:9px}
+.coming{display:inline-block;font-size:10px;color:#c6b4ff;border:1px solid #634a94;padding:5px 8px;border-radius:20px;margin-bottom:15px}
+.highlight{border-color:#8b5cf6;box-shadow:0 0 35px rgba(139,92,246,.10)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.step{text-align:center;padding:20px}
+.number{
+  width:48px;height:48px;margin:0 auto 17px;border-radius:14px;
+  background:#241c3c;color:#c4a5ff;display:grid;place-items:center;font-weight:800;
+}
+.step p{color:var(--muted);font-size:14px;line-height:1.7}
+.cta{
+  text-align:center;padding:65px 25px;border-radius:20px;
+  background:linear-gradient(120deg,#21163c,#14233e);
+  border:1px solid rgba(167,139,250,.2);
+}
+.cta h2{font-size:clamp(28px,4vw,42px);margin:0 0 12px}
+.cta p{color:#b4bdd0;margin-bottom:25px}
+footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){
+  .navlinks{display:none}
+  .hero{padding:75px 0 55px}
+  h1{letter-spacing:-2px}
+  .preview-inner{grid-template-columns:1fr}
+  .grid,.pricing,.steps{grid-template-columns:1fr}
+  section{padding:65px 0}
+  .upload-box{padding:25px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="container">
+<nav>
+  <a href="#" class="logo">Built<span>Clips.</span></a>
+  <div class="navlinks">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a class="btn" href="#upload">Try it free</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">✦ Your content. More possibilities.</div>
+    <h1>Turn long videos into <span class="gradient">short-form content.</span></h1>
+    <p>Make your content work harder. BuiltClips is being built to help creators transform long videos into engaging clips for social media.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#upload">Explore BuiltClips →</a>
+      <a class="btn btn-outline" href="#features">Explore features</a>
+    </div>
+    <div class="note">Built for creators, podcasters, educators and businesses.</div>
+
+    <div class="preview">
+      <div class="preview-inner">
+        <div class="mock-video">
+          <div class="play">▶</div>
+          <strong>YOUR NEXT BIG CLIP</strong>
+          <span style="font-size:11px">Video workspace preview</span>
+        </div>
+        <div class="mock-side">
+          <div class="mock-card">
+            <strong>✦ AI highlight detection</strong>
+            <p>Find the most engaging moments in your video.</p>
+          </div>
+          <div class="mock-card">
+            <strong>▤ Smart captions</strong>
+            <p>Make short videos easier to watch and understand.</p>
+          </div>
+          <div class="mock-card">
+            <strong>▣ Vertical formats</strong>
+            <p>Prepare content for Reels, Shorts and TikTok.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+<div class="container">
+  <div class="section-head">
+    <h2>Everything starts with one video.</h2>
+    <p>BuiltClips is designed to simplify the process of creating short-form content.</p>
+  </div>
+  <div class="grid">
+    <article class="feature">
+      <div class="ico">✂️</div>
+      <h3>AI clip discovery</h3>
+      <p>Identify interesting moments from longer videos and turn them into short clip candidates.</p>
+    </article>
+    <article class="feature">
+      <div class="ico">💬</div>
+      <h3>Smart captions</h3>
+      <p>Create readable subtitles that help viewers follow your content.</p>
+    </article>
+    <article class="feature">
+      <div class="ico">📱</div>
+      <h3>Vertical video</h3>
+      <p>Prepare content in vertical formats suited to short-form platforms.</p>
+    </article>
+    <article class="feature">
+      <div class="ico">🎯</div>
+      <h3>Highlight selection</h3>
+      <p>Focus on memorable moments, useful insights and strong talking points.</p>
+    </article>
+    <article class="feature">
+      <div class="ico">🎨</div>
+      <h3>Clip editing</h3>
+      <p>Our planned editor will help creators refine their clips before publishing.</p>
+    </article>
+    <article class="feature">
+      <div class="ico">🚀</div>
+      <h3>Creator workflow</h3>
+      <p>Bring your video creation process together in one convenient workspace.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="upload-section" id="upload">
+<div class="container">
+  <div class="section-head">
+    <h2>Start with your video.</h2>
+    <p>Try the BuiltClips upload interface. Select a video from your device to preview the upload experience.</p>
+  </div>
+  <div class="upload-box">
+    <div class="upload-icon">🎬</div>
+    <h3>Choose your video</h3>
+    <p>Select a video file from your computer.<br>Supported selection: MP4, MOV and WebM.</p>
+    <input class="file-input" type="file" id="videoFile" accept="video/mp4,video/quicktime,video/webm,video/*">
+    <label class="file-label" for="videoFile">Choose a video</label>
+    <div id="fileName">No video selected yet.</div>
+    <div class="demo-notice">
+      This is an early interface preview. Video upload to a server and AI clip processing are not connected yet. Your selected file stays in your browser.
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="how">
+<div class="container">
+  <div class="section-head">
+    <h2>Three simple steps.</h2>
+    <p>Our planned workflow makes creating short-form content easier.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="number">01</div>
+      <h3>Upload</h3>
+      <p>Choose a long video from your device.</p>
+    </div>
+    <div class="step">
+      <div class="number">02</div>
+      <h3>Generate</h3>
+      <p>Let the AI identify highlights and prepare short clips.</p>
+    </div>
+    <div class="step">
+      <div class="number">03</div>
+      <h3>Export</h3>
+      <p>Review your clips and export them for your social channels.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="container">
+  <div class="section-head">
+    <h2>Simple plans. More creativity.</h2>
+    <p>These are proposed launch plans. Subscriptions and payments are not active yet.</p>
+  </div>
+  <div class="grid pricing">
+    <div class="price-card">
+      <span class="coming">PLANNED</span>
+      <h3>Free</h3>
+      <div class="price">$0 <small>/ month</small></div>
+      <p>Explore the platform.</p>
+      <ul>
+        <li>Starter credits planned</li>
+        <li>Basic clip workflow</li>
+        <li>BuiltClips branding</li>
+      </ul>
+      <a class="btn btn-outline" href="#upload">Explore</a>
+    </div>
+    <div class="price-card highlight">
+      <span class="coming">PLANNED · POPULAR</span>
+      <h3>Creator</h3>
+      <div class="price">$8.99 <small>/ month</small></div>
+      <p>For regular content creators.</p>
+      <ul>
+        <li>More processing credits</li>
+        <li>Caption tools planned</li>
+        <li>Vertical clip exports planned</li>
+      </ul>
+      <a class="btn" href="#upload">Coming soon</a>
+    </div>
+    <div class="price-card">
+      <span class="coming">PLANNED</span>
+      <h3>Pro</h3>
+      <div class="price">$17.99 <small>/ month</small></div>
+      <p>For creators with bigger ambitions.</p>
+      <ul>
+        <li>Higher usage allowance</li>
+        <li>Advanced editing planned</li>
+        <li>Priority processing planned</li>
+      </ul>
+      <a class="btn btn-outline" href="#upload">Coming soon</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="cta">
+    <h2>Your next clip starts here.</h2>
+    <p>Build more content. Reach more people. Grow with BuiltClips.</p>
+    <a class="btn" href="#upload">Explore BuiltClips →</a>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+  <div><strong style="color:white">BuiltClips.</strong> © 2026. All rights reserved.</div>
+  <div>Made for creators, everywhere.</div>
+</div>
+</footer>
+
+<script>
+const videoInput = document.getElementById('videoFile');
+const fileName = document.getElementById('fileName');
+
+videoInput.addEventListener('change', function() {
+  if (!this.files || !this.files.length) {
+    fileName.textContent = 'No video selected yet.';
+    return;
+  }
+  const file = this.files[0];
+  const size = (file.size / (1024 * 1024)).toFixed(1);
+  fileName.textContent = 'Selected: ' + file.name + ' (' + size + ' MB)';
+});
+</script>
+
+</body>
+</html>
