@@ -262,6 +262,17 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
   <p>Welcome aboard! You're ready to start creating.</p>
 </div>
 </section>
+  <section id="dashboard" style="display:none;padding:40px 20px;text-align:center">
+  <h2>Welcome to your BuiltClips Dashboard</h2>
+  <p>Your creative workspace starts here.</p>
+
+  <div style="max-width:700px;margin:30px auto;padding:25px;border:1px solid #ddd;border-radius:14px">
+    <h3>My Projects</h3>
+    <p>Your video projects will appear here.</p>
+  </div>
+
+  <button class="btn" id="logoutBtn">Sign out</button>
+</section>
   <section class="upload-section" id="upload">
 <div class="container">
   <div class="section-head">
@@ -384,19 +395,35 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-  supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (
-    session?.user?.email_confirmed_at &&
-    (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')
-  ) {
-    document.getElementById('emailVerified').style.display = 'block';
+  
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  const account = document.getElementById('account');
+  const dashboard = document.getElementById('dashboard');
+  const verified = document.getElementById('emailVerified');
+
+  if (session?.user?.email_confirmed_at) {
+    account.style.display = 'block';
+    dashboard.style.display = 'block';
+    verified.style.display = 'block';
+
     document.getElementById('authMessage').textContent = '';
     document.getElementById('authEmail').style.display = 'none';
     document.getElementById('authPassword').style.display = 'none';
     document.getElementById('signUpBtn').style.display = 'none';
     document.getElementById('signInBtn').style.display = 'none';
+   } else {
+    account.style.display = 'block';
+    dashboard.style.display = 'none';
+    verified.style.display = 'none';
+
+    document.getElementById('authEmail').style.display = 'inline-block';
+    document.getElementById('authPassword').style.display = 'inline-block';
+    document.getElementById('signUpBtn').style.display = 'inline-block';
+    document.getElementById('signInBtn').style.display = 'inline-block';
+    document.getElementById('authMessage').textContent = '';
   }
 });
+
 
 document.getElementById('signUpBtn').addEventListener('click', async function() {
   const email = document.getElementById('authEmail').value.trim();
@@ -426,6 +453,14 @@ if (error) {
 } else {
   message.textContent = 'Account created. Check your email to confirm your account.';
 }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async function() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert('Sign out failed. Please try again.');
+  }
 });
 
 document.getElementById('signInBtn').addEventListener('click', async function() {
