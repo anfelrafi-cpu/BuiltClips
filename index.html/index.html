@@ -248,7 +248,16 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
 </div>
 </section>
 
-<section class="upload-section" id="upload">
+<section id="account" style="padding:40px 20px;text-align:center">
+  <h2>Welcome to BuiltClips</h2>
+  <p>Create your account or sign in to continue.</p>
+  <input id="authEmail" type="email" placeholder="Email address">
+  <input id="authPassword" type="password" placeholder="Password">
+  <button class="btn" id="signUpBtn">Create account</button>
+  <button class="btn btn-outline" id="signInBtn">Sign in</button>
+  <p id="authMessage"></p>
+</section>
+  <section class="upload-section" id="upload">
 <div class="container">
   <div class="section-head">
     <h2>Start with your video.</h2>
@@ -370,7 +379,40 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-videoInput.addEventListener('change', function() {
+document.getElementById('signUpBtn').addEventListener('click', async function() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const message = document.getElementById('authMessage');
+
+  message.textContent = 'Creating account...';
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+  } else {
+    message.textContent = 'Account created. Check your email to confirm your account.';
+  }
+});
+
+document.getElementById('signInBtn').addEventListener('click', async function() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const message = document.getElementById('authMessage');
+
+  message.textContent = 'Signing in...';
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  message.textContent = error ? error.message : 'Signed in successfully!';
+});
+  videoInput.addEventListener('change', function() {
   if (!this.files || !this.files.length) {
     fileName.textContent = 'No video selected yet.';
     return;
