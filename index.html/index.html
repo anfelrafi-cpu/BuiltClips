@@ -359,9 +359,16 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
 </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const videoInput = document.getElementById('videoFile');
 const fileName = document.getElementById('fileName');
+  const SUPABASE_URL = 'https://wknluifclflbqlwztlgi.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_0RS1oHzXNfEAmmz_BZU-Cw_KPpaUN9z';
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 
 videoInput.addEventListener('change', function() {
   if (!this.files || !this.files.length) {
